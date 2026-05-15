@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+joblib
+numpy
+pandas
+tensorflow
+python-dotenv
+google-generativeai
+pillow
+python-multipart

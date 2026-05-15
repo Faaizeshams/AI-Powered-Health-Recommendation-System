@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project ER Diagram</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Project Database ER Diagram</h1>
+    <p>You can take a screenshot of this diagram to add to your files.</p>
+
+    <div class="mermaid">
+        erDiagram
+            %% Relationships (These create the arrows)
+            PATIENT ||--o{ heart_predictions : "has"
+            PATIENT ||--o{ diabetes_predictions : "has"
+
+            PATIENT {
+                Integer patient_id PK
+                String name
+            }
+
+            heart_predictions {
+                Integer id PK
+                Integer patient_id FK
+                DateTime created_at
+                Float age
+                Integer sex
+                Integer cp
+                Float trestbps
+                Float chol
+                Integer fbs
+                Integer restecg
+                Float thalach
+                Integer exang
+                Float oldpeak
+                Integer slope
+                Integer ca
+                Integer thal
+                Integer prediction
+                Float probability
+                String risk_level
+            }
+
+            diabetes_predictions {
+                Integer id PK
+                Integer patient_id FK
+                DateTime created_at
+                Integer pregnancies
+                Float glucose
+                Float blood_pressure
+                Float skin_thickness
+                Float insulin
+                Float bmi
+                Float diabetes_pedigree
+                Integer age
+                Integer prediction
+                Float probability
+                String risk_level
+            }
+    </div>
+
+    <!-- Include Mermaid.js -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>
